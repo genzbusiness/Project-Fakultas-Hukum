@@ -2,121 +2,94 @@ import { Link } from '@inertiajs/react';
 import MainLayout from '../../Layouts/MainLayout';
 import Breadcrumb from '../../Components/Breadcrumb';
 import SectionTitle from '../../Components/SectionTitle';
+import { departments, leadership } from '../../data/fhUsk';
 
 export default function DepartemenIndex() {
-    const breadcrumbItems = [
-        { label: 'Departemen', href: '/departemen' },
-    ];
-
-    const departments = [
-        {
-            name: 'Bagian Hukum Pidana',
-            slug: 'hukum-pidana',
-            chief: 'Dr. Dahlan, S.H., M.Hum.',
-            lecturers: 18,
-            courses: 14,
-            description: 'Mengembangkan penalaran hukum seputar tindak pidana umum, khusus, tindak pidana korupsi, kriminologi forensik, hukum acara pidana, serta peradilan anak dan hak asasi manusia.',
-            topics: ['Hukum Pidana Materiil & Formil', 'Kriminologi & Viktimologi', 'Tindak Pidana Khusus & Siber', 'Sistem Peradilan Jinayat Aceh'],
-        },
-        {
-            name: 'Bagian Hukum Perdata',
-            slug: 'hukum-perdata',
-            chief: 'Dr. Sulaiman, S.H., M.Hum.',
-            lecturers: 22,
-            courses: 18,
-            description: 'Pusat kajian hukum perjanjian komersial, hukum perdata adat, kenotariatan, hak kebendaan, hukum perbankan syariah, dan alternatif penyelesaian sengketa (ADR).',
-            topics: ['Hukum Kontrak & Bisnis', 'Hukum Keluarga & Waris Adat', 'Hukum Perlindungan Konsumen', 'Hukum Perbankan & Pasar Modal'],
-        },
-        {
-            name: 'Bagian Hukum Tata Negara (HTN)',
-            slug: 'hukum-tata-negara',
-            chief: 'Dr. Zainal Abidin, S.H., M.Si., M.H.',
-            lecturers: 16,
-            courses: 12,
-            description: 'Mengkaji prinsip kedaulatan, lembaga perwakilan, sistem presidensial, pengujian undang-undang di Mahkamah Konstitusi, pemilu, dan keistimewaan otonomi khusus Aceh.',
-            topics: ['Hukum Konstitusi & Peradilan MK', 'Hukum Pemilu & Kepartaian', 'Kajian Otonomi Khusus & Mou Helsinki', 'Hak Asasi Manusia & Demokrasi'],
-        },
-        {
-            name: 'Bagian Hukum Internasional',
-            slug: 'hukum-internasional',
-            chief: 'Dr. Teuku Muttaqin Mansur, M.H.',
-            lecturers: 14,
-            courses: 10,
-            description: 'Fokus pada hukum laut internasional (UNCLOS), hukum lingkungan lintas batas, hukum humaniter internasional, perdagangan internasional (WTO), dan hubungan diplomatik.',
-            topics: ['Hukum Laut & Maritim Selat Malaka', 'Hukum Perjanjian Internasional', 'Hukum Humaniter & Pengungsi', 'Hukum Organisasi Internasional'],
-        },
-        {
-            name: 'Bagian Hukum Administrasi Negara (HAN)',
-            slug: 'hukum-administrasi-negara',
-            chief: 'Dr. Suhaimi, S.H., M.Hum.',
-            lecturers: 15,
-            courses: 11,
-            description: 'Mendalami hukum tata kelola pemerintahan yang bersih (good governance), hukum perizinan, kebijakan publik, perpajakan, dan peradilan tata usaha negara (PTUN).',
-            topics: ['Hukum Pemerintahan Daerah', 'Peradilan Tata Usaha Negara', 'Hukum Keuangan & Pajak Negara', 'Hukum Kepegawaian & Pelayanan Publik'],
-        },
-    ];
+    const breadcrumbItems = [{ label: 'Departemen', href: '/departemen' }];
 
     return (
         <MainLayout>
             <Breadcrumb items={breadcrumbItems} />
 
-            <div className="py-12 bg-gray-50">
-                <div className="max-w-7xl mx-auto px-4">
+            <section className="relative overflow-hidden bg-maroon-gradient py-14 text-white md:py-20">
+                <div className="pointer-events-none absolute inset-0 bg-gold-pattern" />
+                <div className="relative mx-auto max-w-7xl px-4">
+                    <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-gold-300">Bagian Keilmuan</span>
+                    <h1 className="font-display mt-3 text-3xl font-bold sm:text-4xl md:text-5xl">Departemen & Rumpun Hukum</h1>
+                    <p className="mt-4 max-w-2xl text-sm leading-relaxed text-rose-100/80 md:text-base">
+                        Enam rumpun kajian hukum yang menjadi pilar akademik Fakultas Hukum Universitas Syiah Kuala,
+                        menaungi kurikulum spesialisasi, riset dosen, dan praktik hukum aplikatif.
+                    </p>
+                </div>
+            </section>
+
+            <section className="bg-ivory py-16 md:py-24">
+                <div className="mx-auto max-w-7xl px-4">
                     <SectionTitle
-                        title="Bagian & Departemen Keilmuan Hukum"
-                        subtitle="Pilar akademik Fakultas Hukum USK yang menaungi kurikulum spesialisasi, penelitian dosen, dan laboratorium hukum aplikatif."
+                        eyebrow="Struktur Akademik"
+                        title="Pilih Rumpun Keilmuan"
+                        subtitle="Setiap departemen dipimpin oleh kepala bagian dan didukung dosen dengan kepakaran sesuai bidangnya."
                     />
 
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
-                        {departments.map((dept, idx) => (
-                            <div
-                                key={idx}
-                                className="bg-white rounded-2xl border border-gray-200/80 p-8 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between"
+                    <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+                        {departments.map((dept, index) => (
+                            <Link
+                                key={dept.slug}
+                                href={`/departemen/${dept.slug}`}
+                                className="group flex h-full flex-col overflow-hidden rounded-2xl border border-gold-500/20 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-gold-500/50 hover:shadow-xl hover:shadow-primary-900/10"
                             >
-                                <div>
-                                    <div className="flex items-center justify-between mb-4">
-                                        <span className="text-xs font-bold text-[#991b1b] bg-red-50 px-3 py-1 rounded-full">
-                                            {dept.lecturers} Dosen Pengajar
-                                        </span>
-                                        <span className="text-xs text-gray-400 font-medium">
-                                            {dept.courses} Mata Kuliah
-                                        </span>
-                                    </div>
-
-                                    <h3 className="text-2xl font-bold text-gray-900 mb-2">{dept.name}</h3>
-                                    <p className="text-xs text-[#d4a843] font-bold mb-3">Ketua Bagian: {dept.chief}</p>
-                                    <p className="text-gray-600 text-sm leading-relaxed mb-6 text-justify">
-                                        {dept.description}
-                                    </p>
-
-                                    <div className="mb-6">
-                                        <span className="text-xs font-bold uppercase tracking-wider text-gray-400 block mb-2">
-                                            Fokus Riset Unggulan:
-                                        </span>
-                                        <div className="flex flex-wrap gap-2">
-                                            {dept.topics.map((t, i) => (
-                                                <span key={i} className="text-xs bg-gray-100 text-gray-700 px-3 py-1 rounded-lg">
-                                                    {t}
-                                                </span>
-                                            ))}
-                                        </div>
-                                    </div>
+                                <div className="relative h-44 overflow-hidden bg-primary-900">
+                                    <img
+                                        src={dept.image}
+                                        alt={dept.name}
+                                        className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                                        loading="lazy"
+                                    />
+                                    <div className="absolute inset-0 bg-gradient-to-t from-primary-900/80 via-primary-900/20 to-transparent" />
+                                    <span className="absolute left-4 top-4 flex h-9 w-9 items-center justify-center rounded-lg bg-gold-gradient font-display text-sm font-black text-primary-900">
+                                        {String(index + 1).padStart(2, '0')}
+                                    </span>
+                                    <span className="absolute bottom-3 right-3 rounded-full bg-black/40 px-2.5 py-1 text-[9px] font-bold uppercase tracking-wider text-gold-200 backdrop-blur-sm">
+                                        {dept.lecturers} Dosen
+                                    </span>
                                 </div>
 
-                                <Link
-                                    href={`/departemen/${dept.slug}`}
-                                    className="inline-flex items-center justify-center gap-2 w-full py-3 bg-[#991b1b] hover:bg-[#7f1d1d] text-white font-semibold text-sm rounded-xl transition-all shadow-sm"
-                                >
-                                    Buka Detail Departemen
-                                    <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                                    </svg>
-                                </Link>
-                            </div>
+                                <div className="flex flex-1 flex-col p-6">
+                                    <h3 className="font-display text-xl font-bold text-primary-900">{dept.name}</h3>
+                                    <p className="mt-1 text-[11px] font-semibold text-gold-700">{dept.head}</p>
+                                    <p className="mt-3 flex-1 text-xs leading-relaxed text-gray-600">{dept.description}</p>
+                                    <div className="mt-4 flex flex-wrap gap-1.5">
+                                        {dept.focus.slice(0, 3).map((focus) => (
+                                            <span key={focus} className="rounded-md bg-ivory-dark px-2 py-1 text-[9px] font-semibold text-gray-600">
+                                                {focus}
+                                            </span>
+                                        ))}
+                                    </div>
+                                    <div className="mt-5 flex items-center gap-1.5 border-t border-gold-500/15 pt-4 text-[10px] font-bold uppercase tracking-wider text-primary-700 transition-colors group-hover:text-gold-700">
+                                        Buka Detail Departemen
+                                        <svg className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                                            <path strokeLinecap="round" strokeLinejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                                        </svg>
+                                    </div>
+                                </div>
+                            </Link>
                         ))}
                     </div>
+
+                    <div className="mt-12 rounded-2xl border border-gold-500/25 bg-white p-6">
+                        <div className="flex flex-col items-start justify-between gap-4 md:flex-row md:items-center">
+                            <div>
+                                <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-gold-700">Kepala Departemen Ilmu Hukum</p>
+                                <h3 className="mt-1 font-display text-xl font-bold text-primary-900">{leadership.department.head}</h3>
+                                <p className="text-xs text-gray-500">Didukung Sekretaris Departemen: {leadership.department.secretary}</p>
+                            </div>
+                            <Link href="/direktori-dosen" className="rounded-xl bg-primary-700 px-5 py-3 text-xs font-bold text-white transition-colors hover:bg-primary-800">
+                                Lihat Direktori Dosen
+                            </Link>
+                        </div>
+                    </div>
                 </div>
-            </div>
+            </section>
         </MainLayout>
     );
 }

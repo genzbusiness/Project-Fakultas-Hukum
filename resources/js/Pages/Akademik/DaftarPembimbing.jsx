@@ -1,184 +1,151 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import MainLayout from '../../Layouts/MainLayout';
 import Breadcrumb from '../../Components/Breadcrumb';
 import SectionTitle from '../../Components/SectionTitle';
 import SearchBar from '../../Components/SearchBar';
+import { lecturers } from '../../data/fhUsk';
+
+const departments = ['Semua', 'Hukum Keperdataan', 'Hukum Pidana', 'Hukum Tata Negara', 'Hukum Administrasi Negara', 'Hukum Internasional', 'Hukum dan Masyarakat'];
 
 export default function DaftarPembimbing() {
     const breadcrumbItems = [
         { label: 'Akademik', href: '/akademik/jadwal-kuliah' },
-        { label: 'Daftar Pembimbing & Mahasiswa', href: '#' },
+        { label: 'Daftar Pembimbing', href: '#' },
     ];
 
     const [search, setSearch] = useState('');
-    const [expandedDosen, setExpandedDosen] = useState(null);
+    const [selectedDept, setSelectedDept] = useState('Semua');
 
-    const supervisors = [
-        {
-            id: 1,
-            nama: 'Prof. Dr. M. Faisal, S.H., M.Hum.',
-            nip: '19680415 199303 1 002',
-            bagian: 'Hukum Pidana',
-            kuota: '6 Mahasiswa',
-            mahasiswa: [
-                { nim: '2103101010012', nama: 'Rian Syahputra', judul: 'Analisis Yuridis Penerapan Restorative Justice dalam Tindak Pidana Penganiayaan Ringan di Wilayah Hukum Kejari Banda Aceh' },
-                { nim: '2103101010045', nama: 'Zahra Ramadhani', judul: 'Pertanggungjawaban Pidana Korporasi dalam Tindak Pidana Pencemaran Lingkungan Hidup Pesisir Aceh' },
-                { nim: '2003101010118', nama: 'Farhan Maulana', judul: 'Kedudukan Saksi Mahkota (Crown Witness) dalam Pembuktian Tindak Pidana Narkotika Terorganisir' },
-            ],
-        },
-        {
-            id: 2,
-            nama: 'Dr. Sri Walny Rahayu, S.H., M.Hum.',
-            nip: '19710822 199702 2 001',
-            bagian: 'Hukum Perdata & Adat',
-            kuota: '5 Mahasiswa',
-            mahasiswa: [
-                { nim: '2103101010088', nama: 'Cut Meutia Putri', judul: 'Kedudukan Tanah Ulayat Mukim Pasca Lahirnya Qanun Aceh Nomor 9 Tahun 2008' },
-                { nim: '2103101010095', nama: 'Ilham Hidayat', judul: 'Perlindungan Hak Waris Anak Angkat Berdasarkan Kompilasi Hukum Islam dan Hukum Adat Aceh' },
-            ],
-        },
-        {
-            id: 3,
-            nama: 'Dr. M. Gaussyah, S.H., M.H.',
-            nip: '19750914 200112 1 002',
-            bagian: 'Hukum Tata Negara',
-            kuota: '7 Mahasiswa',
-            mahasiswa: [
-                { nim: '2103101010023', nama: 'Ahmad Muzakkir', judul: 'Implikasi Yuridis Putusan Mahkamah Konstitusi Mengenai Ambang Batas Pencalonan Kepala Daerah' },
-                { nim: '2103101010067', nama: 'Nadia Safitri', judul: 'Kewenangan Badan Reintegrasi Aceh (BRA) dalam Penyelesaian Klaim Kompensasi Korban Konflik' },
-                { nim: '2003101010145', nama: 'Teuku Firman', judul: 'Harmonisasi Regulasi Qanun Kabupaten/Kota dengan Peraturan Perundang-undangan Nasional' },
-            ],
-        },
-        {
-            id: 4,
-            nama: 'Dr. Teuku Muttaqin Mansur, M.H.',
-            nip: '19800312 200501 1 003',
-            bagian: 'Hukum Internasional & Adat Laut',
-            kuota: '4 Mahasiswa',
-            mahasiswa: [
-                { nim: '2103101010034', nama: 'Sarah Alawiyah', judul: 'Peran Lembaga Panglima Laot dalam Penyelesaian Sengketa Perikanan Tradisional di Selat Malaka' },
-                { nim: '2103101010112', nama: 'Muhammad Daffa', judul: 'Tinjauan UNCLOS 1982 terhadap Penanganan Pengungsi Lintas Batas di Perairan ZEE Indonesia' },
-            ],
-        },
-        {
-            id: 5,
-            nama: 'Dr. Sanusi, S.H., M.Hum.',
-            nip: '19700511 199603 1 003',
-            bagian: 'Hukum Perdata & Bisnis',
-            kuota: '6 Mahasiswa',
-            mahasiswa: [
-                { nim: '2103101010056', nama: 'Dinda Lestari', judul: 'Kekuatan Pembuktian Akta Notaris Elektronik (Cyber Notary) dalam Transaksi Perbankan Syariah' },
-                { nim: '2103101010078', nama: 'Rizki Pratama', judul: 'Tanggung Jawab Hukum Penyelenggara Layanan FinTech Peer-to-Peer Lending terhadap Kebocoran Data Nasabah' },
-            ],
-        },
-    ];
-
-    const toggleExpand = (id) => {
-        setExpandedDosen(expandedDosen === id ? null : id);
-    };
-
-    const filtered = supervisors.filter((s) => {
+    const filtered = useMemo(() => {
         const query = search.toLowerCase();
-        const matchDosen = s.nama.toLowerCase().includes(query) || s.nip.includes(query) || s.bagian.toLowerCase().includes(query);
-        const matchMhs = s.mahasiswa.some(m => m.nama.toLowerCase().includes(query) || m.nim.includes(query) || m.judul.toLowerCase().includes(query));
-        return matchDosen || matchMhs;
-    });
+        return lecturers.filter((lecturer) => {
+            const matchDept = selectedDept === 'Semua' || lecturer.departemen === selectedDept;
+            const matchSearch =
+                lecturer.name.toLowerCase().includes(query) ||
+                lecturer.rumpun.toLowerCase().includes(query) ||
+                lecturer.departemen.toLowerCase().includes(query);
+            return matchDept && matchSearch;
+        });
+    }, [search, selectedDept]);
 
     return (
         <MainLayout>
             <Breadcrumb items={breadcrumbItems} />
 
-            <div className="py-12 bg-gray-50">
-                <div className="max-w-7xl mx-auto px-4">
+            <section className="relative overflow-hidden bg-maroon-gradient py-14 text-white md:py-20">
+                <div className="pointer-events-none absolute inset-0 bg-gold-pattern" />
+                <div className="relative mx-auto max-w-7xl px-4">
+                    <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-gold-300">Akademik</span>
+                    <h1 className="font-display mt-3 text-3xl font-bold sm:text-4xl md:text-5xl">Daftar Pembimbing Tugas Akhir</h1>
+                    <p className="mt-4 max-w-2xl text-sm leading-relaxed text-rose-100/80 md:text-base">
+                        Informasi dosen pembimbing tugas akhir (skripsi) Program Studi Sarjana Ilmu Hukum Fakultas
+                        Hukum Universitas Syiah Kuala.
+                    </p>
+                </div>
+            </section>
+
+            <section className="bg-ivory py-16 md:py-24">
+                <div className="mx-auto max-w-7xl px-4">
+                    <div className="mb-8 rounded-2xl border border-gold-500/25 bg-gold-50 p-5">
+                        <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-gold-700">Data Resmi</p>
+                        <p className="mt-2 text-xs leading-relaxed text-gray-700">
+                            Daftar pembimbing dan mahasiswa bimbingan terbaru tersedia di laman resmi{' '}
+                            <a
+                                href="https://sih.fh.usk.ac.id/daftar-pembimbing-mahasiswa/"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="font-semibold text-primary-700 hover:underline"
+                            >
+                                SIH FH USK — Daftar Pembimbing & Mahasiswa
+                            </a>
+                            . Halaman ini menampilkan daftar dosen yang dapat menjadi pembimbing sesuai rumpun
+                            keilmuan.
+                        </p>
+                    </div>
+
                     <SectionTitle
-                        title="Daftar Pembimbing & Mahasiswa Tugas Akhir"
-                        subtitle="Transparansi data bimbingan tugas akhir (skripsi), rekap mahasiswa aktif bimbingan, dan topik penelitian hukum terkini."
+                        eyebrow="Dosen Pembimbing"
+                        title="Pilih Pembimbing Sesuai Rumpun Keilmuan"
+                        subtitle="Gunakan filter departemen dan pencarian untuk menemukan dosen dengan kepakaran yang sesuai dengan topik tugas akhir Anda."
                     />
 
-                    {/* Search Bar */}
-                    <div className="bg-white rounded-2xl p-6 border border-gray-200/80 shadow-sm mb-8">
+                    <div className="mb-8 rounded-2xl border border-gold-500/20 bg-white p-6 shadow-sm">
+                        <div className="mb-5 flex flex-wrap gap-2">
+                            {departments.map((dept) => (
+                                <button
+                                    key={dept}
+                                    onClick={() => setSelectedDept(dept)}
+                                    className={`rounded-xl px-3.5 py-2 text-[10px] font-extrabold uppercase tracking-wider transition-all ${
+                                        selectedDept === dept
+                                            ? 'bg-primary-700 text-gold-100 shadow-sm'
+                                            : 'bg-ivory text-gray-600 hover:bg-gold-50 hover:text-primary-700'
+                                    }`}
+                                >
+                                    {dept}
+                                </button>
+                            ))}
+                        </div>
                         <SearchBar
-                            placeholder="Cari nama dosen pembimbing, nama mahasiswa, NIM, atau judul skripsi..."
+                            placeholder="Cari nama dosen atau kepakaran hukum..."
                             value={search}
-                            onChange={(e) => setSearch(e.target.value)}
+                            onChange={(event) => setSearch(event.target.value)}
                         />
                     </div>
 
-                    {/* List of Supervisors Accordion */}
-                    <div className="space-y-4">
-                        {filtered.map((dosen) => {
-                            const isExpanded = expandedDosen === dosen.id;
-                            return (
-                                <div
-                                    key={dosen.id}
-                                    className="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden transition-all duration-200"
-                                >
-                                    {/* Header Row */}
-                                    <div
-                                        onClick={() => toggleExpand(dosen.id)}
-                                        className="p-6 cursor-pointer hover:bg-red-50/30 flex flex-col md:flex-row md:items-center justify-between gap-4 select-none"
-                                    >
-                                        <div className="flex items-start gap-4">
-                                            <div className="w-12 h-12 rounded-xl bg-[#991b1b] text-white flex items-center justify-center font-bold text-lg shrink-0">
-                                                {dosen.nama.split(' ')[1] ? dosen.nama.split(' ')[1][0] : 'D'}
-                                            </div>
-                                            <div>
-                                                <div className="flex items-center gap-2">
-                                                    <span className="text-[11px] font-bold px-2 py-0.5 rounded bg-red-50 text-[#991b1b]">
-                                                        {dosen.bagian}
-                                                    </span>
-                                                    <span className="text-xs text-gray-400">NIP: {dosen.nip}</span>
-                                                </div>
-                                                <h3 className="text-lg font-bold text-gray-900 mt-1">{dosen.nama}</h3>
-                                            </div>
-                                        </div>
+                    <div className="overflow-hidden rounded-2xl border border-gold-500/25 bg-white shadow-sm">
+                        <div className="overflow-x-auto">
+                            <table className="w-full text-left text-sm">
+                                <thead className="bg-primary-800 text-[10px] uppercase tracking-wider text-gold-100">
+                                    <tr>
+                                        <th className="px-5 py-4">No</th>
+                                        <th className="px-5 py-4">Nama Dosen</th>
+                                        <th className="px-5 py-4">Rumpun Keilmuan</th>
+                                        <th className="px-5 py-4">Jabatan Fungsional</th>
+                                        <th className="px-5 py-4">Departemen</th>
+                                    </tr>
+                                </thead>
+                                <tbody className="divide-y divide-gold-500/10">
+                                    {filtered.map((lecturer, index) => (
+                                        <tr key={lecturer.id} className="transition-colors hover:bg-gold-50/50">
+                                            <td className="px-5 py-4 text-xs font-bold text-gray-500">{String(index + 1).padStart(2, '0')}</td>
+                                            <td className="px-5 py-4">
+                                                <p className="text-xs font-bold text-gray-900">{lecturer.name}</p>
+                                                <p className="text-[10px] text-gray-500">NIP: {lecturer.nip}</p>
+                                            </td>
+                                            <td className="px-5 py-4 text-xs text-gray-700">{lecturer.rumpun}</td>
+                                            <td className="px-5 py-4 text-xs text-gray-700">{lecturer.fungsional}</td>
+                                            <td className="px-5 py-4">
+                                                <span className="rounded-full bg-gold-50 px-2.5 py-1 text-[9px] font-bold uppercase tracking-wider text-primary-700">
+                                                    {lecturer.departemen}
+                                                </span>
+                                            </td>
+                                        </tr>
+                                    ))}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
 
-                                        <div className="flex items-center gap-4 self-end md:self-auto">
-                                            <span className="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
-                                                {dosen.mahasiswa.length} Bimbingan Aktif
-                                            </span>
-                                            <button className="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center text-gray-500">
-                                                <svg
-                                                    className={`w-4 h-4 transition-transform duration-200 ${isExpanded ? 'rotate-180' : ''}`}
-                                                    fill="none"
-                                                    viewBox="0 0 24 24"
-                                                    stroke="currentColor"
-                                                >
-                                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                                                </svg>
-                                            </button>
-                                        </div>
-                                    </div>
-
-                                    {/* Expanded Students Details */}
-                                    {isExpanded && (
-                                        <div className="px-6 pb-6 pt-2 border-t border-gray-100 bg-gray-50/60">
-                                            <h4 className="text-xs font-bold uppercase tracking-wider text-gray-400 mb-4">
-                                                Daftar Mahasiswa Bimbingan:
-                                            </h4>
-                                            <div className="space-y-3">
-                                                {dosen.mahasiswa.map((m, idx) => (
-                                                    <div key={idx} className="bg-white p-4 rounded-xl border border-gray-200/80 shadow-xs">
-                                                        <div className="flex items-center justify-between mb-1.5">
-                                                            <span className="font-bold text-sm text-gray-900">{m.nama}</span>
-                                                            <span className="text-xs font-mono font-medium text-[#991b1b] bg-red-50 px-2 py-0.5 rounded">
-                                                                NIM: {m.nim}
-                                                            </span>
-                                                        </div>
-                                                        <p className="text-xs text-gray-600 italic">
-                                                            &ldquo;{m.judul}&rdquo;
-                                                        </p>
-                                                    </div>
-                                                ))}
-                                            </div>
-                                        </div>
-                                    )}
-                                </div>
-                            );
-                        })}
+                    <div className="mt-8 rounded-2xl bg-maroon-gradient p-6 text-white">
+                        <div className="flex flex-col items-start justify-between gap-4 md:flex-row md:items-center">
+                            <div>
+                                <h3 className="font-display text-lg font-bold text-gold-300">Butuh Panduan Tugas Akhir?</h3>
+                                <p className="mt-1 text-xs leading-relaxed text-rose-100/75">
+                                    Unduh Buku Panduan Penulisan Tugas Akhir dan formulir pendaftaran seminar proposal.
+                                </p>
+                            </div>
+                            <a
+                                href="https://law.usk.ac.id/wp-content/uploads/2021/09/Buku-Panduan-Tugas-Akhir.pdf"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="shrink-0 rounded-xl bg-gold-gradient px-5 py-3 text-xs font-extrabold text-primary-900"
+                            >
+                                Unduh Panduan
+                            </a>
+                        </div>
                     </div>
                 </div>
-            </div>
+            </section>
         </MainLayout>
     );
 }

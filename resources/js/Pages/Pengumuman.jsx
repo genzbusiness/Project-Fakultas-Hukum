@@ -1,132 +1,143 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
+import { Link } from '@inertiajs/react';
 import MainLayout from '../Layouts/MainLayout';
 import Breadcrumb from '../Components/Breadcrumb';
 import SectionTitle from '../Components/SectionTitle';
+import { academicCalendar, announcements, faculty } from '../data/fhUsk';
 
 export default function Pengumuman() {
-    const breadcrumbItems = [
-        { label: 'Pengumuman Resmi', href: '#' },
-    ];
-
+    const breadcrumbItems = [{ label: 'Pengumuman', href: '/pengumuman' }];
     const [activeTab, setActiveTab] = useState('Semua');
 
-    const announcements = [
-        {
-            id: 1,
-            title: 'Pemberitahuan Batas Masa Studi Mahasiswa Jenjang S1 Angkatan 2019 dan 2020',
-            date: '18 November 2026',
-            category: 'Penting',
-            summary: 'Berdasarkan Peraturan Akademik Universitas Syiah Kuala, mahasiswa angkatan 2019 yang belum menyelesaikan sidang skripsi diwajibkan mendaftarkan ujian munaqasyah sebelum tanggal 15 Januari 2027.',
-            file: 'Pengumuman-Batas-Studi-2019.pdf',
-        },
-        {
-            id: 2,
-            title: 'Pendaftaran Ujian Munaqasyah / Sidang Skripsi Gelombang Akhir Semester Ganjil 2026/2027',
-            date: '14 November 2026',
-            category: 'Akademik',
-            summary: 'Pendaftaran dibuka sampai tanggal 05 Desember 2026 melalui portal SIH. Seluruh persyaratan berkas fisik diserahkan ke Subbag Akademik.',
-            file: 'Panduan-Pendaftaran-Sidang-2026.pdf',
-        },
-        {
-            id: 3,
-            title: 'Jadwal Libur Nasional Hari Raya dan Penyesuaian Kalender Perkuliahan',
-            date: '10 November 2026',
-            category: 'Umum',
-            summary: 'Pengalihan perkuliahan tatap muka secara asinkron daring melalui e-learning USK selama periode libur resmi.',
-            file: null,
-        },
-        {
-            id: 4,
-            title: 'Pembukaan Seleksi Program Pertukaran Mahasiswa Merdeka (PMM) Semester Genap',
-            date: '02 November 2026',
-            category: 'Akademik',
-            summary: 'Kesempatan belajar di 10 fakultas hukum mitra di Pulau Jawa dan Bali dengan pembiayaan penuh pemerintah.',
-            file: 'Sosialisasi-PMM-Genap.pdf',
-        },
-        {
-            id: 5,
-            title: 'Sosialisasi Penggunaan Cek Plagiasi Turnitin Mandiri untuk Mahasiswa Skripsi',
-            date: '25 Oktober 2026',
-            category: 'Akademik',
-            summary: 'Fakultas menyediakan akun Turnitin student gratis untuk memastikan naskah tugas akhir memenuhi ambang batas maksimal kemiripan 20%.',
-            file: 'Panduan-Turnitin-FH-USK.pdf',
-        },
-    ];
-
-    const filtered = announcements.filter((a) => activeTab === 'Semua' || a.category === activeTab);
+    const categories = useMemo(() => ['Semua', ...new Set(announcements.map((item) => item.category))], []);
+    const filtered = announcements.filter((item) => activeTab === 'Semua' || item.category === activeTab);
+    const upcoming = academicCalendar.filter((item) => item.status !== 'Selesai').slice(0, 5);
 
     return (
         <MainLayout>
             <Breadcrumb items={breadcrumbItems} />
 
-            <div className="py-12 bg-white">
-                <div className="max-w-7xl mx-auto px-4">
-                    <SectionTitle
-                        title="Papan Pengumuman & Edaran Resmi Fakultas"
-                        subtitle="Pemberitahuan administratif penting, batas masa studi mahasiswa, dan surat edaran Dekanat FH USK."
-                    />
+            <section className="relative overflow-hidden bg-maroon-gradient py-14 text-white md:py-20">
+                <div className="pointer-events-none absolute inset-0 bg-gold-pattern" />
+                <div className="relative mx-auto max-w-7xl px-4">
+                    <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-gold-300">Informasi Resmi</span>
+                    <h1 className="font-display mt-3 text-3xl font-bold sm:text-4xl md:text-5xl">Papan Pengumuman</h1>
+                    <p className="mt-4 max-w-2xl text-sm leading-relaxed text-rose-100/80 md:text-base">
+                        Pemberitahuan administratif, jadwal akademik, batas masa studi, dan surat edaran Dekanat
+                        Fakultas Hukum Universitas Syiah Kuala.
+                    </p>
+                </div>
+            </section>
 
-                    {/* Filter Tabs */}
-                    <div className="flex gap-2 mb-8">
-                        {['Semua', 'Penting', 'Akademik', 'Umum'].map((tab) => (
-                            <button
-                                key={tab}
-                                onClick={() => setActiveTab(tab)}
-                                className={`px-4 py-2 rounded-xl text-xs font-bold transition-all ${
-                                    activeTab === tab
-                                        ? 'bg-[#991b1b] text-white shadow-sm'
-                                        : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
-                                }`}
-                            >
-                                {tab}
-                            </button>
-                        ))}
-                    </div>
+            <section className="bg-ivory py-16 md:py-24">
+                <div className="mx-auto max-w-7xl px-4">
+                    <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
+                        <div className="lg:col-span-8">
+                            <SectionTitle
+                                eyebrow="Edaran & Pemberitahuan"
+                                title="Pengumuman Terbaru"
+                                subtitle="Pastikan Anda membaca pengumuman hingga selesai dan memperhatikan tenggat waktu yang berlaku."
+                            />
 
-                    {/* Announcement List */}
-                    <div className="space-y-4">
-                        {filtered.map((item) => (
-                            <div
-                                key={item.id}
-                                className={`p-6 rounded-2xl border transition-all ${
-                                    item.category === 'Penting'
-                                        ? 'bg-red-50/40 border-red-200'
-                                        : 'bg-white border-gray-200 shadow-sm'
-                                }`}
-                            >
-                                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
-                                    <div className="flex items-center gap-2">
-                                        <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold ${
-                                            item.category === 'Penting'
-                                                ? 'bg-rose-600 text-white'
-                                                : item.category === 'Akademik'
-                                                ? 'bg-amber-100 text-amber-900'
-                                                : 'bg-gray-100 text-gray-700'
-                                        }`}>
-                                            {item.category}
-                                        </span>
-                                        <span className="text-xs text-gray-400 font-medium">{item.date}</span>
-                                    </div>
-                                    {item.file && (
-                                        <a
-                                            href="#"
-                                            className="inline-flex items-center gap-1.5 text-xs text-[#991b1b] font-bold hover:underline self-start sm:self-auto"
-                                        >
-                                            <svg className="w-4 h-4 text-red-500" fill="currentColor" viewBox="0 0 20 20">
-                                                <path fillRule="evenodd" d="M6 2a2 2 0 00-2 2v12a2 2 0 002 2h8a2 2 0 002-2V7.414A2 2 0 0015.414 6L12 2.586A2 2 0 0010.586 2H6zm5 6a1 1 0 10-2 0v3.586l-1.293-1.293a1 1 0 10-1.414 1.414l3 3a1 1 0 001.414 0l3-3a1 1 0 00-1.414-1.414L11 11.586V8z" clipRule="evenodd" />
-                                            </svg>
-                                            Lampiran Surat (PDF)
-                                        </a>
-                                    )}
-                                </div>
-
-                                <h3 className="text-lg font-bold text-gray-900 mb-2">{item.title}</h3>
-                                <p className="text-sm text-gray-600 leading-relaxed text-justify">{item.summary}</p>
+                            <div className="mb-6 flex flex-wrap gap-2">
+                                {categories.map((tab) => (
+                                    <button
+                                        key={tab}
+                                        onClick={() => setActiveTab(tab)}
+                                        className={`rounded-xl px-4 py-2 text-[10px] font-extrabold uppercase tracking-wider transition-all ${
+                                            activeTab === tab
+                                                ? 'bg-primary-700 text-gold-100 shadow-sm'
+                                                : 'bg-white text-gray-600 hover:bg-gold-50 hover:text-primary-700'
+                                        }`}
+                                    >
+                                        {tab}
+                                    </button>
+                                ))}
                             </div>
-                        ))}
+
+                            <div className="space-y-4">
+                                {filtered.map((item) => (
+                                    <div
+                                        key={item.id}
+                                        className={`rounded-2xl border p-6 transition-all ${
+                                            item.category === 'Penting'
+                                                ? 'border-gold-500/50 bg-gold-50'
+                                                : 'border-gold-500/20 bg-white shadow-sm hover:border-gold-500/40'
+                                        }`}
+                                    >
+                                        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+                                            <div className="flex items-center gap-2">
+                                                <span
+                                                    className={`rounded-full px-2.5 py-1 text-[9px] font-extrabold uppercase tracking-wider ${
+                                                        item.category === 'Penting'
+                                                            ? 'bg-primary-700 text-gold-100'
+                                                            : item.category === 'Akademik'
+                                                              ? 'bg-gold-gradient text-primary-900'
+                                                              : 'bg-ivory-dark text-gray-600'
+                                                    }`}
+                                                >
+                                                    {item.category}
+                                                </span>
+                                                <span className="text-[10px] font-medium text-gray-500">{item.date}</span>
+                                            </div>
+                                            {item.link && (
+                                                <a
+                                                    href={item.link}
+                                                    target="_blank"
+                                                    rel="noopener noreferrer"
+                                                    className="text-[10px] font-bold uppercase tracking-wider text-primary-700 hover:text-gold-700"
+                                                >
+                                                    Tautan Resmi
+                                                </a>
+                                            )}
+                                        </div>
+                                        <h3 className="font-display text-lg font-bold leading-snug text-primary-900">{item.title}</h3>
+                                        <p className="mt-2 text-sm leading-relaxed text-gray-600">{item.summary}</p>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+
+                        <aside className="space-y-6 lg:col-span-4">
+                            <div className="rounded-2xl border border-gold-500/25 bg-white p-6 shadow-sm">
+                                <h3 className="font-display text-lg font-bold text-primary-900">Agenda Akademik</h3>
+                                <div className="mt-4 space-y-4">
+                                    {upcoming.map((item) => (
+                                        <div key={`${item.date}-${item.title}`} className="border-l-2 border-gold-500/40 pl-3">
+                                            <p className="text-[9px] font-bold uppercase tracking-wider text-gold-700">{item.date}</p>
+                                            <p className="mt-0.5 text-xs font-semibold leading-snug text-gray-800">{item.title}</p>
+                                        </div>
+                                    ))}
+                                </div>
+                                <Link
+                                    href="/akademik/kalender-akademik"
+                                    className="mt-5 inline-flex w-full items-center justify-center rounded-xl border border-gold-500/40 py-2.5 text-[10px] font-bold uppercase tracking-wider text-primary-700 transition-colors hover:bg-gold-50"
+                                >
+                                    Lihat Kalender Lengkap
+                                </Link>
+                            </div>
+
+                            <div className="rounded-2xl bg-maroon-gradient p-6 text-white shadow-maroon">
+                                <h3 className="font-display text-lg font-bold text-gold-300">Butuh Bantuan?</h3>
+                                <p className="mt-2 text-xs leading-relaxed text-rose-100/75">
+                                    Hubungi Subbag Akademik FH USK untuk informasi lebih lanjut mengenai pengumuman,
+                                    KRS, cuti, dan layanan akademik.
+                                </p>
+                                <div className="mt-4 space-y-2 text-[11px] text-rose-100/80">
+                                    <p>{faculty.phone}</p>
+                                    <p>{faculty.email}</p>
+                                </div>
+                                <Link
+                                    href="/kontak"
+                                    className="mt-4 inline-flex w-full items-center justify-center rounded-xl bg-gold-gradient py-2.5 text-[10px] font-extrabold uppercase tracking-wider text-primary-900"
+                                >
+                                    Hubungi Kami
+                                </Link>
+                            </div>
+                        </aside>
                     </div>
                 </div>
-            </div>
+            </section>
         </MainLayout>
     );
 }

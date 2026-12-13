@@ -2,6 +2,7 @@ import MainLayout from '../../Layouts/MainLayout';
 import Breadcrumb from '../../Components/Breadcrumb';
 import SectionTitle from '../../Components/SectionTitle';
 import DownloadCard from '../../Components/DownloadCard';
+import { academicCalendar } from '../../data/fhUsk';
 
 export default function KalenderAkademik() {
     const breadcrumbItems = [
@@ -9,70 +10,89 @@ export default function KalenderAkademik() {
         { label: 'Kalender Akademik', href: '#' },
     ];
 
-    const events = [
-        { date: '01 - 15 Agustus 2026', title: 'Pembayaran UKT & Pengisian Kartu Rencana Studi (KRS) Online', status: 'Selesai' },
-        { date: '18 Agustus 2026', title: 'Awal Perkuliahan Semester Ganjil TA 2026/2027', status: 'Selesai' },
-        { date: '06 - 17 Oktober 2026', title: 'Ujian Tengah Semester (UTS) Ganjil', status: 'Selesai' },
-        { date: '01 - 30 November 2026', title: 'Pendaftaran Seminar Proposal & Munaqasyah Skripsi Gelombang Akhir', status: 'Berlangsung' },
-        { date: '15 - 26 Desember 2026', title: 'Ujian Akhir Semester (UAS) Ganjil', status: 'Mendatang' },
-        { date: '05 - 16 Januari 2027', title: 'Pengumuman Nilai KHS & Konsultasi Pembimbing Akademik', status: 'Mendatang' },
-        { date: '25 Februari 2027', title: 'Upacara Wisuda Sarjana & Magister USK Periode I 2027', status: 'Mendatang' },
-    ];
-
     return (
         <MainLayout>
             <Breadcrumb items={breadcrumbItems} />
 
-            <div className="py-12 bg-white">
-                <div className="max-w-7xl mx-auto px-4">
-                    <SectionTitle
-                        title="Kalender Akademik Tahun Ajaran 2026/2027"
-                        subtitle="Agenda resmi rangkaian aktivitas perkuliahan, evaluasi hasil studi, masa bimbingan, dan wisuda sarjana."
-                    />
+            <section className="relative overflow-hidden bg-maroon-gradient py-14 text-white md:py-20">
+                <div className="pointer-events-none absolute inset-0 bg-gold-pattern" />
+                <div className="relative mx-auto max-w-7xl px-4">
+                    <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-gold-300">Akademik</span>
+                    <h1 className="font-display mt-3 text-3xl font-bold sm:text-4xl md:text-5xl">Kalender Akademik 2026/2027</h1>
+                    <p className="mt-4 max-w-2xl text-sm leading-relaxed text-rose-100/80 md:text-base">
+                        Agenda resmi rangkaian aktivitas perkuliahan, evaluasi hasil studi, masa bimbingan, KKN, dan
+                        wisuda Universitas Syiah Kuala.
+                    </p>
+                </div>
+            </section>
 
-                    {/* Download Card Highlight */}
-                    <div className="mb-12">
+            <section className="bg-ivory py-16 md:py-24">
+                <div className="mx-auto max-w-7xl px-4">
+                    <div className="mb-10">
                         <DownloadCard
                             title="Kalender Akademik Universitas Syiah Kuala 2026/2027 (Resmi)"
-                            description="Dokumen PDF lengkap yang disahkan oleh Rektor Universitas Syiah Kuala memuat seluruh tanggal penting semester ganjil dan genap."
-                            fileSize="3.2 MB"
+                            description="Keputusan Rektor USK Nomor 1207/UN11/KPT/2026 tentang Penetapan Kalender Akademik TA 2026/2027."
+                            fileSize="505 KB"
                             fileType="PDF"
-                            downloadUrl="#"
+                            downloadUrl="https://mesin.usk.ac.id/wp-content/uploads/2026/06/1207-215-tte-Penetapan-Kalender-Akademik-USK-TA-2026-2027..pdf"
                         />
                     </div>
 
-                    {/* Event Timeline Table */}
-                    <div className="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden">
-                        <div className="p-6 border-b border-gray-100 bg-gray-50 flex items-center justify-between">
-                            <h3 className="font-bold text-gray-900 text-base">Rincian Agenda Semester Ganjil 2026/2027</h3>
-                            <span className="text-xs font-semibold px-3 py-1 rounded-full bg-red-100 text-[#991b1b]">
-                                Semester Aktif
+                    <SectionTitle
+                        eyebrow="Agenda Resmi"
+                        title="Rincian Kegiatan Akademik"
+                        subtitle="Jadwal utama semester gasal 2026/2027, masa transisi, dan semester genap 2026/2027."
+                    />
+
+                    <div className="overflow-hidden rounded-2xl border border-gold-500/25 bg-white shadow-sm">
+                        <div className="flex items-center justify-between border-b border-gold-500/15 bg-primary-800 px-6 py-4">
+                            <h3 className="text-sm font-bold text-gold-100">Semester Gasal & Genap 2026/2027</h3>
+                            <span className="rounded-full bg-gold-gradient px-3 py-1 text-[9px] font-extrabold uppercase tracking-wider text-primary-900">
+                                Kalender Resmi
                             </span>
                         </div>
-                        <div className="divide-y divide-gray-100">
-                            {events.map((ev, index) => (
-                                <div key={index} className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-red-50/30 transition-colors">
+                        <div className="divide-y divide-gold-500/10">
+                            {academicCalendar.map((event, index) => (
+                                <div key={`${event.date}-${event.title}`} className="flex flex-col gap-3 p-5 transition-colors hover:bg-gold-50/40 sm:flex-row sm:items-center sm:justify-between">
                                     <div className="flex items-start gap-4">
-                                        <div className="w-10 h-10 rounded-xl bg-[#991b1b]/10 text-[#991b1b] flex items-center justify-center font-bold text-xs shrink-0">
-                                            {index + 1}
+                                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary-700 font-display text-xs font-bold text-gold-200">
+                                            {String(index + 1).padStart(2, '0')}
                                         </div>
                                         <div>
-                                            <span className="text-xs font-bold text-[#991b1b] block">{ev.date}</span>
-                                            <h4 className="text-sm font-semibold text-gray-900 mt-0.5">{ev.title}</h4>
+                                            <p className="text-[10px] font-bold uppercase tracking-wider text-gold-700">{event.date}</p>
+                                            <h4 className="mt-0.5 text-sm font-semibold leading-snug text-gray-900">{event.title}</h4>
                                         </div>
                                     </div>
-                                    <span className={`self-start sm:self-auto text-xs px-3 py-1 rounded-full font-bold ${
-                                        ev.status === 'Berlangsung' ? 'bg-amber-100 text-amber-800 animate-pulse' :
-                                        ev.status === 'Selesai' ? 'bg-gray-100 text-gray-600' : 'bg-red-50 text-[#991b1b]'
-                                    }`}>
-                                        {ev.status}
+                                    <span
+                                        className={`self-start rounded-full px-3 py-1 text-[9px] font-extrabold uppercase tracking-wider sm:self-auto ${
+                                            event.status === 'Berlangsung'
+                                                ? 'bg-gold-gradient text-primary-900'
+                                                : event.status === 'Selesai'
+                                                  ? 'bg-gray-100 text-gray-500'
+                                                  : 'bg-primary-50 text-primary-700'
+                                        }`}
+                                    >
+                                        {event.status}
                                     </span>
                                 </div>
                             ))}
                         </div>
                     </div>
+
+                    <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-3">
+                        {[
+                            { title: 'Perubahan Jadwal', desc: 'Jadwal dapat berubah sesuai kebijakan universitas dan fakultas. Pantau SIAKAD dan kanal resmi FH USK.' },
+                            { title: 'Libur Nasional', desc: 'Hari libur nasional dan cuti bersama disesuaikan dengan ketetapan Pemerintah Republik Indonesia.' },
+                            { title: 'Layanan Akademik', desc: 'Untuk perubahan KRS, cuti, dan legalisir, hubungi Subbag Akademik FH USK pada jam layanan.' },
+                        ].map((note) => (
+                            <div key={note.title} className="rounded-xl border border-gold-500/20 bg-white p-5">
+                                <h4 className="text-xs font-bold text-primary-900">{note.title}</h4>
+                                <p className="mt-1.5 text-[11px] leading-relaxed text-gray-600">{note.desc}</p>
+                            </div>
+                        ))}
+                    </div>
                 </div>
-            </div>
+            </section>
         </MainLayout>
     );
 }

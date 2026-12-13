@@ -1,13 +1,18 @@
-export default function SectionTitle({ title, subtitle, centered = false }) {
+export default function SectionTitle({ title, subtitle, centered = false, eyebrow }) {
     return (
         <div className={`mb-10 ${centered ? 'text-center' : ''}`}>
-            <div className={`flex items-center gap-3 mb-3 ${centered ? 'justify-center' : ''}`}>
-                <div className="w-10 h-1 bg-[#d4a843] rounded-full" />
-                <div className="w-3 h-1 bg-[#d4a843]/50 rounded-full" />
+            <div className={`mb-3 flex items-center gap-2.5 ${centered ? 'justify-center' : ''}`}>
+                <span className="h-px w-8 bg-gold-500" />
+                <span className="h-1.5 w-1.5 rotate-45 bg-gold-500" />
+                {eyebrow && (
+                    <span className="text-[10px] font-bold uppercase tracking-[0.24em] text-primary-600">{eyebrow}</span>
+                )}
+                <span className="h-1.5 w-1.5 rotate-45 bg-gold-500/50" />
+                <span className="h-px w-8 bg-gold-500/50" />
             </div>
-            <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-2">{title}</h2>
+            <h2 className="font-display text-2xl font-bold leading-tight text-primary-900 sm:text-3xl">{title}</h2>
             {subtitle && (
-                <p className={`text-base text-gray-500 leading-relaxed ${centered ? 'max-w-2xl mx-auto' : 'max-w-2xl'}`}>
+                <p className={`mt-3 text-sm leading-relaxed text-gray-600 sm:text-base ${centered ? 'mx-auto max-w-2xl' : 'max-w-2xl'}`}>
                     {subtitle}
                 </p>
             )}

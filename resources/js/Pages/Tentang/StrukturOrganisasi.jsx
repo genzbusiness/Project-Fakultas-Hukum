@@ -1,123 +1,138 @@
 import MainLayout from '../../Layouts/MainLayout';
 import Breadcrumb from '../../Components/Breadcrumb';
 import SectionTitle from '../../Components/SectionTitle';
+import { leadership } from '../../data/fhUsk';
+
+function Box({ title, name, subtitle, tone = 'white' }) {
+    const styles = {
+        dark: 'bg-primary-900 text-white border-gold-500/40',
+        maroon: 'bg-primary-700 text-white border-gold-400',
+        gold: 'bg-gold-gradient text-primary-900 border-gold-500',
+        white: 'bg-white text-gray-900 border-gold-500/25',
+    };
+    return (
+        <div className={`rounded-xl border p-4 text-center shadow-sm ${styles[tone]}`}>
+            <p className={`text-[9px] font-extrabold uppercase tracking-[0.16em] ${tone === 'white' ? 'text-gold-700' : 'text-gold-200'}`}>
+                {title}
+            </p>
+            {name && <p className="mt-1 text-sm font-bold leading-snug">{name}</p>}
+            {subtitle && <p className={`mt-0.5 text-[10px] ${tone === 'white' ? 'text-gray-500' : 'text-white/70'}`}>{subtitle}</p>}
+        </div>
+    );
+}
 
 export default function StrukturOrganisasi() {
     const breadcrumbItems = [
-        { label: 'Tentang Kami', href: '/tentang/sejarah' },
+        { label: 'Profil', href: '/tentang/sejarah' },
         { label: 'Struktur Organisasi', href: '#' },
-    ];
-
-    const divisions = [
-        { title: 'Senat Fakultas', head: 'Prof. Dr. Faisal A. Rani, S.H., M.Hum.', role: 'Ketua Senat' },
-        { title: 'Dekan', head: 'Prof. Dr. M. Faisal, S.H., M.Hum.', role: 'Penanggung Jawab Utama' },
-        { title: 'Wakil Dekan I', head: 'Dr. Sri Walny Rahayu, S.H., M.Hum.', role: 'Bidang Akademik' },
-        { title: 'Wakil Dekan II', head: 'Dr. Sanusi, S.H., M.Hum.', role: 'Bidang Keuangan & Umum' },
-        { title: 'Wakil Dekan III', head: 'Dr. M. Gaussyah, S.H., M.H.', role: 'Bidang Kemahasiswaan' },
-    ];
-
-    const departments = [
-        { name: 'Bagian Hukum Pidana', chief: 'Dr. Dahlan, S.H., M.Hum.' },
-        { name: 'Bagian Hukum Perdata', chief: 'Dr. Sulaiman, S.H., M.Hum.' },
-        { name: 'Bagian Hukum Tata Negara', chief: 'Dr. Zainal Abidin, S.H., M.Si., M.H.' },
-        { name: 'Bagian Hukum Internasional', chief: 'Dr. Teuku Muttaqin Mansur, M.H.' },
-        { name: 'Bagian Hukum Adm. Negara', chief: 'Dr. Suhaimi, S.H., M.Hum.' },
-    ];
-
-    const supportUnits = [
-        { name: 'Laboratorium Hukum & Moot Court', lead: 'Kurniawan, S.H., LL.M.' },
-        { name: 'Unit Penjaminan Mutu Akademik (SJMF)', lead: 'Dr. Yanis Rinaldi, S.H., M.Hum.' },
-        { name: 'Pusat Konsultasi & Bantuan Hukum (PKBH)', lead: 'Rizki Darmawan, S.H., M.H.' },
-        { name: 'Pengelola Jurnal Kanun & Syiah Kuala Law Journal', lead: 'Dr. Mahfud, S.H., LL.M.' },
     ];
 
     return (
         <MainLayout>
             <Breadcrumb items={breadcrumbItems} />
 
-            <div className="py-12 bg-white">
-                <div className="max-w-7xl mx-auto px-4">
+            <section className="relative overflow-hidden bg-maroon-gradient py-14 text-white md:py-20">
+                <div className="pointer-events-none absolute inset-0 bg-gold-pattern" />
+                <div className="relative mx-auto max-w-7xl px-4">
+                    <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-gold-300">Tata Kelola</span>
+                    <h1 className="font-display mt-3 text-3xl font-bold sm:text-4xl md:text-5xl">Struktur Organisasi FH USK</h1>
+                    <p className="mt-4 max-w-2xl text-sm leading-relaxed text-rose-100/80 md:text-base">
+                        Susunan hierarki pimpinan, departemen, program studi, dan unit penunjang di lingkungan Fakultas
+                        Hukum Universitas Syiah Kuala periode 2026–2030.
+                    </p>
+                </div>
+            </section>
+
+            <section className="bg-ivory py-16 md:py-24">
+                <div className="mx-auto max-w-7xl px-4">
                     <SectionTitle
-                        title="Bagan Struktur Organisasi FH USK"
-                        subtitle="Tata kelola kelembagaan dan susunan hierarki pimpinan di lingkungan Fakultas Hukum Universitas Syiah Kuala."
+                        eyebrow="Bagan Organisasi"
+                        title="Tata Kelola Kelembagaan"
+                        subtitle="Struktur organisasi FH USK dirancang untuk memastikan penyelenggaraan Tridharma Perguruan Tinggi berjalan akuntabel, transparan, dan partisipatif."
                     />
 
-                    {/* Hierarchy Diagram Box */}
-                    <div className="bg-gray-50 rounded-2xl p-6 md:p-10 border border-gray-200/80 shadow-inner mb-12">
-                        {/* Level 1: Senat & Dekan */}
-                        <div className="flex flex-col md:flex-row justify-center items-center gap-6 mb-8">
-                            <div className="bg-[#450a0a] text-white p-5 rounded-xl shadow-md text-center w-full md:w-72">
-                                <span className="text-[11px] font-bold text-[#d4a843] uppercase tracking-wider block">Pertimbangan & Norma</span>
-                                <h4 className="font-bold text-base mt-1">Senat Fakultas</h4>
-                                <p className="text-xs text-gray-300 mt-1">Ketua: Prof. Dr. Faisal A. Rani, S.H., M.Hum.</p>
-                            </div>
+                    <div className="rounded-2xl border border-gold-500/25 bg-white p-6 shadow-sm md:p-10">
+                        {/* Senat */}
+                        <div className="mx-auto max-w-md">
+                            <Box title="Organ Pertimbangan & Norma" name="Senat Fakultas" subtitle="Pertimbangan kebijakan akademik dan norma fakultas" tone="dark" />
+                        </div>
+                        <div className="mx-auto h-8 w-0.5 bg-gold-500/40" />
 
-                            <div className="hidden md:block w-8 h-0.5 bg-gray-400" />
+                        {/* Dekan */}
+                        <div className="mx-auto max-w-lg">
+                            <Box
+                                title="Pimpinan Eksekutif"
+                                name={leadership.dean.name}
+                                subtitle={`${leadership.dean.position} · ${leadership.dean.period}`}
+                                tone="maroon"
+                            />
+                        </div>
+                        <div className="mx-auto h-8 w-0.5 bg-gold-500/40" />
 
-                            <div className="bg-[#991b1b] text-white p-6 rounded-xl shadow-xl text-center w-full md:w-80 border-2 border-[#d4a843]">
-                                <span className="text-[11px] font-bold text-[#d4a843] uppercase tracking-wider block">Pimpinan Eksekutif</span>
-                                <h3 className="font-extrabold text-lg mt-1">Dekan Fakultas Hukum</h3>
-                                <p className="text-xs text-red-100 mt-1">Prof. Dr. M. Faisal, S.H., M.Hum.</p>
-                            </div>
+                        {/* Wakil Dekan */}
+                        <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+                            {leadership.viceDeans.map((person) => (
+                                <Box key={person.name} title={person.position} name={person.name} subtitle={person.specialty} tone="white" />
+                            ))}
                         </div>
 
-                        {/* Connector Vertical Line */}
-                        <div className="w-0.5 h-8 bg-gray-400 mx-auto mb-8 hidden md:block" />
-
-                        {/* Level 2: Wakil Dekan */}
-                        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
-                            <div className="bg-white p-5 rounded-xl border border-red-200 shadow-sm text-center">
-                                <span className="text-xs font-semibold text-[#991b1b] block">Wakil Dekan I</span>
-                                <h5 className="font-bold text-gray-800 text-sm mt-1">Dr. Sri Walny Rahayu, S.H., M.Hum.</h5>
-                                <p className="text-xs text-gray-500 mt-0.5">Bidang Akademik & Perencanaan</p>
-                            </div>
-                            <div className="bg-white p-5 rounded-xl border border-red-200 shadow-sm text-center">
-                                <span className="text-xs font-semibold text-[#991b1b] block">Wakil Dekan II</span>
-                                <h5 className="font-bold text-gray-800 text-sm mt-1">Dr. Sanusi, S.H., M.Hum.</h5>
-                                <p className="text-xs text-gray-500 mt-0.5">Bidang Umum, Keuangan & SDM</p>
-                            </div>
-                            <div className="bg-white p-5 rounded-xl border border-red-200 shadow-sm text-center">
-                                <span className="text-xs font-semibold text-[#991b1b] block">Wakil Dekan III</span>
-                                <h5 className="font-bold text-gray-800 text-sm mt-1">Dr. M. Gaussyah, S.H., M.H.</h5>
-                                <p className="text-xs text-gray-500 mt-0.5">Bidang Kemahasiswaan & Kerjasama</p>
-                            </div>
+                        <div className="my-8 flex items-center gap-3">
+                            <span className="h-px flex-1 bg-gold-500/25" />
+                            <span className="text-[9px] font-bold uppercase tracking-[0.2em] text-gold-700">Unit Akademik & Penunjang</span>
+                            <span className="h-px flex-1 bg-gold-500/25" />
                         </div>
 
-                        {/* Level 3: Bagian Keilmuan & Unit Pelaksana */}
-                        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-                            <div className="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
-                                <h4 className="font-bold text-gray-900 text-base mb-4 flex items-center gap-2">
-                                    <span className="w-2.5 h-5 bg-[#991b1b] rounded" />
-                                    Bagian / Departemen Akademik
-                                </h4>
+                        {/* Department & Prodi */}
+                        <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
+                            <div>
+                                <h3 className="mb-4 flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.16em] text-primary-800">
+                                    <span className="h-4 w-1 rounded bg-gold-500" />
+                                    Departemen Ilmu Hukum
+                                </h3>
                                 <div className="space-y-3">
-                                    {departments.map((d, i) => (
-                                        <div key={i} className="flex justify-between items-center p-3 rounded-lg bg-gray-50 text-xs">
-                                            <span className="font-semibold text-gray-800">{d.name}</span>
-                                            <span className="text-gray-500">{d.chief}</span>
-                                        </div>
+                                    <Box title={leadership.department.headPosition} name={leadership.department.head} tone="white" />
+                                    <Box title={leadership.department.secretaryPosition} name={leadership.department.secretary} tone="white" />
+                                </div>
+
+                                <h3 className="mb-4 mt-6 flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.16em] text-primary-800">
+                                    <span className="h-4 w-1 rounded bg-gold-500" />
+                                    Program Studi
+                                </h3>
+                                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                                    {leadership.programHeads.map((person) => (
+                                        <Box key={person.name} title={person.position} name={person.name} tone="white" />
                                     ))}
                                 </div>
                             </div>
 
-                            <div className="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
-                                <h4 className="font-bold text-gray-900 text-base mb-4 flex items-center gap-2">
-                                    <span className="w-2.5 h-5 bg-[#d4a843] rounded" />
-                                    Unit Penunjang & Layanan Khusus
-                                </h4>
+                            <div>
+                                <h3 className="mb-4 flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.16em] text-primary-800">
+                                    <span className="h-4 w-1 rounded bg-gold-500" />
+                                    Kepala Bagian Keilmuan
+                                </h3>
                                 <div className="space-y-3">
-                                    {supportUnits.map((u, i) => (
-                                        <div key={i} className="flex justify-between items-center p-3 rounded-lg bg-gray-50 text-xs">
-                                            <span className="font-semibold text-gray-800">{u.name}</span>
-                                            <span className="text-gray-500">{u.lead}</span>
-                                        </div>
+                                    {leadership.sectionHeads.map((person) => (
+                                        <Box key={person.name} title={person.position} name={person.name} tone="white" />
                                     ))}
                                 </div>
                             </div>
                         </div>
                     </div>
+
+                    <div className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-3">
+                        {[
+                            { title: 'Laboratorium & Klinik Hukum', desc: 'Pendidikan dan latihan kemahiran hukum (PLKH), peradilan semu, dan konsultasi hukum.' },
+                            { title: 'Ruang Baca & Repositori', desc: 'Layanan OPAC, e-book FH USK, dan repositori karya ilmiah sivitas akademika.' },
+                            { title: 'Penjaminan Mutu & Jurnal', desc: 'Sistem penjaminan mutu internal serta pengelolaan Kanun dan Syiah Kuala Law Journal.' },
+                        ].map((unit) => (
+                            <div key={unit.title} className="rounded-xl border border-gold-500/20 bg-white p-5">
+                                <h4 className="text-sm font-bold text-primary-900">{unit.title}</h4>
+                                <p className="mt-1.5 text-xs leading-relaxed text-gray-600">{unit.desc}</p>
+                            </div>
+                        ))}
+                    </div>
                 </div>
-            </div>
+            </section>
         </MainLayout>
     );
 }

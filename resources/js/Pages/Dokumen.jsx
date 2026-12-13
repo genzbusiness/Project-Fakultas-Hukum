@@ -1,89 +1,107 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import MainLayout from '../Layouts/MainLayout';
 import Breadcrumb from '../Components/Breadcrumb';
 import SectionTitle from '../Components/SectionTitle';
 import DownloadCard from '../Components/DownloadCard';
 import SearchBar from '../Components/SearchBar';
+import { documents } from '../data/fhUsk';
 
 export default function Dokumen() {
-    const breadcrumbItems = [
-        { label: 'Pusat Unduh Dokumen (PDF)', href: '#' },
-    ];
-
+    const breadcrumbItems = [{ label: 'Pusat Unduhan', href: '/dokumen' }];
     const [category, setCategory] = useState('Semua');
     const [search, setSearch] = useState('');
 
-    const categories = ['Semua', 'Akreditasi', 'Kalender & Jadwal', 'Formulir Skripsi', 'Pedoman & Panduan'];
+    const categories = useMemo(() => ['Semua', ...new Set(documents.map((doc) => doc.cat))], []);
 
-    const docs = [
-        { title: 'Sertifikat Akreditasi Sarjana Ilmu Hukum (Unggul) BAN-PT', desc: 'Salinan resmi sertifikat akreditasi program S1 masa berlaku 2023 - 2028.', size: '2.4 MB', type: 'PDF', cat: 'Akreditasi' },
-        { title: 'Sertifikat Akreditasi Magister Ilmu Hukum (S2) BAN-PT', desc: 'Salinan resmi sertifikat akreditasi program S2 pascasarjana hukum.', size: '1.8 MB', type: 'PDF', cat: 'Akreditasi' },
-        { title: 'Kalender Akademik Universitas Syiah Kuala 2026/2027', desc: 'Kalender resmi jadwal perkuliahan, registrasi, KRS, dan wisuda sarjana.', size: '3.1 MB', type: 'PDF', cat: 'Kalender & Jadwal' },
-        { title: 'Buku Pedoman Penulisan Skripsi & Tugas Akhir Edisi 2026', desc: 'Tata cara format penulisan, sitasi hukum model Footnote, dan daftar pustaka.', size: '4.5 MB', type: 'PDF', cat: 'Pedoman & Panduan' },
-        { title: 'Formulir Pendaftaran Seminar Proposal Skripsi (F-01)', desc: 'Blanko pengajuan judul, persetujuan dosen pembimbing, dan kartu kendali seminar.', size: '450 KB', type: 'PDF', cat: 'Formulir Skripsi' },
-        { title: 'Formulir Bebas Syarat Sidang Munaqasyah / Komprehensif', desc: 'Format verifikasi bebas pustaka, bukti TOEFL / English test, dan bukti Turnitin.', size: '380 KB', type: 'PDF', cat: 'Formulir Skripsi' },
-        { title: 'Panduan Etika Akademik & Pencegahan Plagiasi Naskah Hukum', desc: 'Regulasi penegakan integritas akademik dan sanksi pelanggaran hak cipta.', size: '1.2 MB', type: 'PDF', cat: 'Pedoman & Panduan' },
-        { title: 'Brosur Program Kelas Internasional (IUP in Law) 2026/2027', desc: 'Informasi jalur masuk, biaya studi, daftar mata kuliah, dan universitas mitra.', size: '5.2 MB', type: 'PDF', cat: 'Pedoman & Panduan' },
-    ];
-
-    const filtered = docs.filter((d) => {
-        const matchCat = category === 'Semua' || d.cat === category;
-        const matchSearch = d.title.toLowerCase().includes(search.toLowerCase()) ||
-                            d.desc.toLowerCase().includes(search.toLowerCase());
-        return matchCat && matchSearch;
+    const filtered = documents.filter((doc) => {
+        const matchCategory = category === 'Semua' || doc.cat === category;
+        const query = search.toLowerCase();
+        const matchSearch = doc.title.toLowerCase().includes(query) || doc.desc.toLowerCase().includes(query);
+        return matchCategory && matchSearch;
     });
 
     return (
         <MainLayout>
             <Breadcrumb items={breadcrumbItems} />
 
-            <div className="py-12 bg-gray-50">
-                <div className="max-w-7xl mx-auto px-4">
+            <section className="relative overflow-hidden bg-maroon-gradient py-14 text-white md:py-20">
+                <div className="pointer-events-none absolute inset-0 bg-gold-pattern" />
+                <div className="relative mx-auto max-w-7xl px-4">
+                    <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-gold-300">Layanan Akademik</span>
+                    <h1 className="font-display mt-3 text-3xl font-bold sm:text-4xl md:text-5xl">Pusat Unduhan Dokumen</h1>
+                    <p className="mt-4 max-w-2xl text-sm leading-relaxed text-rose-100/80 md:text-base">
+                        Akses cepat sertifikat akreditasi, kalender akademik, kurikulum, panduan tugas akhir, dan
+                        dokumen resmi Fakultas Hukum Universitas Syiah Kuala.
+                    </p>
+                </div>
+            </section>
+
+            <section className="bg-ivory py-16 md:py-24">
+                <div className="mx-auto max-w-7xl px-4">
                     <SectionTitle
-                        title="Pusat Unduhan Dokumen & Formulir Akademik"
-                        subtitle="Akses cepat pengunduhan berkas sertifikat akreditasi, kalender perkuliahan, pedoman skripsi, dan formulir administratif resmi."
+                        eyebrow="Dokumen Resmi"
+                        title="Unduh Berkas & Formulir"
+                        subtitle="Seluruh dokumen diarahkan ke sumber resmi FH USK, USK, atau BAN-PT. Pastikan Anda mengunduh versi terbaru."
                     />
 
-                    {/* Filter & Search */}
-                    <div className="bg-white rounded-2xl p-6 border border-gray-200/80 shadow-sm mb-10">
-                        <div className="flex flex-wrap gap-2 mb-6">
-                            {categories.map((c) => (
+                    <div className="mb-10 rounded-2xl border border-gold-500/20 bg-white p-6 shadow-sm">
+                        <div className="mb-5 flex flex-wrap gap-2">
+                            {categories.map((cat) => (
                                 <button
-                                    key={c}
-                                    onClick={() => setCategory(c)}
-                                    className={`px-4 py-2 rounded-xl text-xs font-bold transition-all ${
-                                        category === c
-                                            ? 'bg-[#991b1b] text-white shadow-sm'
-                                            : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                                    key={cat}
+                                    onClick={() => setCategory(cat)}
+                                    className={`rounded-xl px-4 py-2 text-[10px] font-extrabold uppercase tracking-wider transition-all ${
+                                        category === cat
+                                            ? 'bg-primary-700 text-gold-100 shadow-sm'
+                                            : 'bg-ivory text-gray-600 hover:bg-gold-50 hover:text-primary-700'
                                     }`}
                                 >
-                                    {c}
+                                    {cat}
                                 </button>
                             ))}
                         </div>
-
                         <SearchBar
                             placeholder="Cari nama dokumen, berkas formulir, atau panduan..."
                             value={search}
-                            onChange={(e) => setSearch(e.target.value)}
+                            onChange={(event) => setSearch(event.target.value)}
                         />
                     </div>
 
-                    {/* Grid of Downloads */}
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                        {filtered.map((item, idx) => (
-                            <DownloadCard
-                                key={idx}
-                                title={item.title}
-                                description={item.desc}
-                                fileSize={item.size}
-                                fileType={item.type}
-                                downloadUrl="#"
-                            />
-                        ))}
+                    {filtered.length > 0 ? (
+                        <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+                            {filtered.map((doc) => (
+                                <DownloadCard
+                                    key={doc.title}
+                                    title={doc.title}
+                                    description={doc.desc}
+                                    fileSize={doc.size}
+                                    fileType={doc.type}
+                                    downloadUrl={doc.url}
+                                />
+                            ))}
+                        </div>
+                    ) : (
+                        <div className="rounded-2xl border border-gold-500/20 bg-white py-16 text-center">
+                            <p className="text-sm font-medium text-gray-500">Tidak ada dokumen yang sesuai dengan pencarian Anda.</p>
+                        </div>
+                    )}
+
+                    <div className="mt-10 rounded-2xl border border-gold-500/25 bg-gold-50 p-6">
+                        <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-gold-700">Catatan</p>
+                        <p className="mt-2 text-xs leading-relaxed text-gray-600">
+                            Dokumen akademik resmi juga dapat diakses melalui{' '}
+                            <a href="https://siakad.usk.ac.id" target="_blank" rel="noopener noreferrer" className="font-semibold text-primary-700 hover:underline">
+                                SIAKAD USK
+                            </a>{' '}
+                            dan{' '}
+                            <a href="https://law.usk.ac.id" target="_blank" rel="noopener noreferrer" className="font-semibold text-primary-700 hover:underline">
+                                law.usk.ac.id
+                            </a>
+                            . Untuk legalisir dan surat akademik, silakan hubungi Subbag Akademik FH USK.
+                        </p>
                     </div>
                 </div>
-            </div>
+            </section>
         </MainLayout>
     );
 }

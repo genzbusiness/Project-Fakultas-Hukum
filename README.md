@@ -1,58 +1,135 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# SIH FH USK — Portal Fakultas Hukum Universitas Syiah Kuala
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Portal resmi Fakultas Hukum Universitas Syiah Kuala (FH USK) berbasis **Laravel + Inertia.js + React + Tailwind CSS**. Tampilan menggunakan identitas **merah maroon dan gold**, dengan **hero slideshow** di beranda yang menampilkan pesan sambutan, sorotan akademik, berita terbaru, dan tautan cepat — mengikuti pola website fakultas seperti `fmipa.usk.ac.id`.
 
-## About Laravel
+## Fitur
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- **Hero slideshow** full-bleed dengan 4 slide, autoplay, pause/play, navigasi panah, dot indicator, dukungan swipe, dan pill “Berita Terbaru”.
+- **Tema merah & gold** yang konsisten di seluruh halaman (navbar, footer, kartu, tabel, tombol, badge).
+- **Data resmi FH USK** yang terpusat di `resources/js/data/fhUsk.js`:
+  - Profil fakultas, visi, misi, dan tujuan.
+  - Pimpinan periode 2026–2030 (Dekan, 3 Wakil Dekan, Kepala Departemen, Ketua Program Studi, Kepala Bagian).
+  - 4 program studi beserta SK dan peringkat akreditasi BAN-PT.
+  - 6 rumpun keilmuan / departemen.
+  - 95 dosen dengan NIP, jabatan fungsional, pangkat, dan rumpun keilmuan.
+  - 7 berita terbaru dengan konten lengkap.
+  - Pengumuman, kalender akademik 2026/2027, dokumen resmi, mitra internasional, fasilitas, jurnal, dan alumni.
+- **Halaman lengkap**: Beranda, Sejarah & Visi Misi, Profil Pimpinan, Struktur Organisasi, Akreditasi, Departemen, Berita, Direktori Dosen, Kelas Internasional, Karya & Prestasi, Kontak, Dokumen, Pengumuman, serta halaman akademik.
+- **Responsif** untuk desktop, tablet, dan mobile.
+- **Aksesibilitas**: navigasi keyboard pada slideshow, `aria-label`, `aria-expanded`, `aria-current`, `inert` pada drawer mobile, dan live region untuk slide.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Teknologi
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- PHP 8.3+ / Laravel 13
+- Inertia.js 3
+- React 19
+- Tailwind CSS 4
+- Vite 8
 
-## Learning Laravel
+## Menjalankan Proyek
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+### 1. Prasyarat
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+- PHP 8.3+ dan Composer
+- Node.js 20+ dan npm
+- MySQL (sesuai `.env`) atau SQLite
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+### 2. Instalasi
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+composer install
+npm install
+cp .env.example .env
+php artisan key:generate
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Sesuaikan koneksi database di `.env`, lalu:
 
-## Contributing
+```bash
+php artisan migrate
+npm run build
+php artisan serve
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Buka `http://localhost:8000`.
 
-## Code of Conduct
+### 3. Mode Pengembangan
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+```bash
+npm run dev
+php artisan serve
+```
 
-## Security Vulnerabilities
+### 4. Akses dari Perangkat Lain
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Jalankan server agar listen di semua interface:
 
-## License
+```bash
+php artisan serve --host=0.0.0.0 --port=8080
+```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Lalu buka dari perangkat lain di jaringan yang sama:
+
+```
+http://<IP-LAN-komputer>:8080
+```
+
+Jika Windows Firewall memblokir, izinkan port 8080 (PowerShell sebagai Administrator):
+
+```powershell
+New-NetFirewallRule -DisplayName "FH USK Dev 8080" -Direction Inbound -Protocol TCP -LocalPort 8080 -Action Allow
+```
+
+Untuk akses dari luar jaringan tanpa membuka firewall, gunakan Cloudflare Quick Tunnel:
+
+```bash
+cloudflared tunnel --url http://127.0.0.1:8080
+```
+
+Cloudflared akan menampilkan URL `https://....trycloudflare.com` yang bisa dibuka dari perangkat mana pun. Tunnel ini bersifat sementara dan publik — hentikan dengan `Ctrl+C` setelah selesai.
+
+> `bootstrap/app.php` sudah mengaktifkan `trustProxies(at: '*')` agar URL aset tetap HTTPS saat diakses melalui tunnel/reverse proxy.
+
+## Sumber Data
+
+Data dikompilasi dari sumber resmi:
+
+- `law.usk.ac.id` — profil fakultas, visi misi, pimpinan, akreditasi, berita.
+- `sih.fh.usk.ac.id` — sejarah, pimpinan, dosen, berita, akreditasi.
+- `data.usk.ac.id` — jumlah mahasiswa dan tenaga pendidik.
+- `usk.ac.id` — kalender akademik 2026/2027 dan informasi universitas.
+- `pmb.usk.ac.id` — profil fakultas dan program studi.
+
+Data diperbarui: **Desember 2026**. Beberapa tautan dokumen mengarah ke sumber resmi FH USK/USK/BAN-PT.
+
+## Struktur Data
+
+Seluruh data konten berada di:
+
+```
+resources/js/data/fhUsk.js
+```
+
+Ekspor utama:
+
+- `faculty`, `stats`, `heroSlides`
+- `leadership`, `programs`, `departments`
+- `news`, `announcements`, `documents`
+- `lecturers`, `partners`, `facilities`, `journals`
+- `academicCalendar`, `alumni`, `achievements`
+
+Untuk memperbarui konten, cukup ubah objek/array pada file tersebut.
+
+## Aset Gambar
+
+Gambar disimpan di `public/images/` dalam format WebP untuk performa. Logo fakultas menggunakan `logo-fh-putih.png`.
+
+## Catatan
+
+- Formulir kontak pada halaman `/kontak` merupakan simulasi antarmuka; untuk pengiriman pesan nyata perlu menghubungkan backend/email service.
+- Jadwal kuliah dan beberapa data akademik bersifat ilustratif; data final tetap mengacu pada SIAKAD dan pengumuman resmi FH USK.
+- Halaman ini merupakan prototipe portal fakultas dan dapat dikembangkan lebih lanjut dengan CMS, autentikasi, dan integrasi SIAKAD.
+
+---
+
+© 2026 Fakultas Hukum Universitas Syiah Kuala.
