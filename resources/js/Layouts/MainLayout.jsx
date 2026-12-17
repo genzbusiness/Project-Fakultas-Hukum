@@ -18,15 +18,13 @@ const navItems = [
     {
         label: 'Akademik',
         children: [
-            { label: 'Jadwal Kuliah', href: '/akademik/jadwal-kuliah' },
-            { label: 'Daftar Pembimbing', href: '/akademik/daftar-pembimbing' },
             { label: 'Seminar Proposal', href: '/akademik/seminar-proposal' },
             { label: 'Sidang Akhir', href: '/akademik/sidang-akhir' },
             { label: 'Kalender Akademik', href: '/akademik/kalender-akademik' },
         ],
     },
     {
-        label: 'Departemen',
+        label: 'Bagian',
         children: [
             { label: 'Hukum Keperdataan', href: '/departemen/hukum-perdata' },
             { label: 'Hukum Pidana', href: '/departemen/hukum-pidana' },
@@ -36,9 +34,17 @@ const navItems = [
             { label: 'Hukum dan Masyarakat', href: '/departemen/hukum-dan-masyarakat' },
         ],
     },
-    { label: 'Berita', href: '/berita' },
+    {
+        label: 'Informasi',
+        children: [
+            { label: 'Informasi', href: '/berita' },
+            { label: 'Pengumuman', href: '/pengumuman' },
+            { label: 'Karya & Prestasi', href: '/karya-prestasi' },
+        ],
+    },
     { label: 'Dosen', href: '/direktori-dosen' },
     { label: 'Kelas Internasional', href: '/kelas-internasional' },
+    { label: 'Dokumen', href: '/dokumen' },
     { label: 'Kontak', href: '/kontak' },
 ];
 
@@ -136,8 +142,13 @@ const navTranslations = {
         Beranda: 'Home',
         Profil: 'Profile',
         Akademik: 'Academic',
-        Departemen: 'Departments',
+        Bagian: 'Divisions',
+        Dokumen: 'Documents',
+        'Informasi & Kegiatan': 'Information & Events',
+        Informasi: 'Information',
         Berita: 'News',
+        Pengumuman: 'Announcements',
+        'Karya & Prestasi': 'Works & Achievements',
         Dosen: 'Lecturers',
         'Kelas Internasional': 'Intl. Class',
         Kontak: 'Contact',

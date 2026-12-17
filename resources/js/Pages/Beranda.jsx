@@ -85,10 +85,6 @@ export default function Beranda() {
                                         </p>
                                     </div>
                                 </div>
-                                <div className="absolute -right-4 -top-5 rounded-2xl border-2 border-white bg-gold-gradient px-5 py-3 text-center text-primary-900 shadow-xl sm:-right-8">
-                                    <span className="font-display block text-2xl font-black">65+</span>
-                                    <span className="text-[9px] font-extrabold uppercase tracking-[0.16em]">{t('Tahun Mengabdi', 'Years of Service')}</span>
-                                </div>
                             </div>
                         </div>
 

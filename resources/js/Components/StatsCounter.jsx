@@ -15,7 +15,7 @@ function AnimatedNumber({ target, suffix = '', duration = 1800 }) {
                     observer.disconnect();
                 }
             },
-            { threshold: 0.35 }
+            { threshold: 0.1 }
         );
         if (ref.current) observer.observe(ref.current);
         return () => observer.disconnect();
@@ -44,7 +44,7 @@ function AnimatedNumber({ target, suffix = '', duration = 1800 }) {
     }, [hasAnimated, target, duration]);
 
     return (
-        <span ref={ref}>
+        <span ref={ref} translate="no" className="notranslate">
             {count.toLocaleString('id-ID')}
             {suffix}
         </span>
